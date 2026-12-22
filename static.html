@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Static — Amber Hanson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --blue: #1a3a5c;
+    --red: #8b1a1a;
+    --white: #ffffff;
+    --black: #0a0a0a;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100%;
+    background: var(--white);
+    color: var(--black);
+    font-family: 'Lora', serif;
+  }
+
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1.5rem 2rem;
+    background: var(--white);
+  }
+
+  .nav-name {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--black);
+    text-decoration: none;
+    opacity: 0.9;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .nav-links a {
+    color: var(--black);
+    text-decoration: none;
+    opacity: 0.45;
+    transition: opacity 0.2s;
+  }
+
+  .nav-links a:hover { opacity: 1; }
+  .nav-links a.active { opacity: 1; color: var(--blue); }
+
+  /* Related works sit close together; wide gaps separate the groups.
+     Only two sizes are used: large, and small beside it. */
+  main { --gap: 1rem; padding: 7rem 2rem 9rem; }
+
+  .cluster {
+    display: flex;
+    gap: var(--gap);
+    align-items: flex-end;
+    width: 86%;
+    margin-bottom: 13vw;
+  }
+
+  .cluster.right { margin-left: auto; }
+  .cluster .work { min-width: 0; }
+  .large { flex: 2.07 1 calc(var(--gap) * 1.64); }
+  .small, .stack { flex: 1 1 0; min-width: 0; }
+  .large:has(+ .stack) { flex: var(--pair, 2.07) 1 calc(var(--gap) * var(--ratio)); }
+  .stack .work { width: 100%; }
+  .stack .work + .work { margin-top: var(--gap); }
+
+  .cluster:has(+ .next) { margin-bottom: calc(3 * var(--gap)); }
+  .cluster.single { justify-content: flex-end; margin-left: auto; margin-bottom: 0; }
+  .cluster.single .large { flex: 0 0 67%; }
+
+  .paintings { margin-bottom: 13vw; }
+  .row { display: flex; gap: var(--gap); width: 90%; }
+  .row .work { flex: var(--ratio) 1 0; min-width: 0; }
+  .row + .row { width: 89.0%; margin: var(--gap) 0 0 auto; }
+
+  .work img { transition: opacity 0.3s; }
+  .work:hover img { opacity: 0.85; }
+
+  .work {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .work img { display: block; width: 100%; height: auto; }
+  .work:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+  /* One artwork on its own */
+  .viewer {
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    border: 0;
+    background: var(--white);
+  }
+
+  .viewer img {
+    position: absolute;
+    inset: 4.5rem 5rem;
+    width: calc(100% - 10rem);
+    height: calc(100% - 9rem);
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  .viewer button {
+    position: absolute;
+    padding: 1rem;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--black);
+    cursor: pointer;
+  }
+
+  .viewer button:hover { color: var(--blue); }
+  .viewer .close { top: 0.5rem; right: 1rem; }
+  .viewer .prev, .viewer .next { top: 50%; font-size: 1rem; }
+  .viewer .prev { left: 1rem; }
+  .viewer .next { right: 1rem; }
+
+
+  @media (max-width: 600px) {
+    nav { padding: 1.25rem 1rem; }
+    .nav-name, .nav-links { font-size: 0.65rem; }
+    .nav-links { gap: 0.9rem; }
+  }
+
+  @media (max-width: 600px) {
+    main { --gap: 0.6rem; padding: 5rem 1rem 5rem; }
+    .cluster, .cluster.right { flex-direction: column; align-items: stretch; width: 100%; margin-bottom: 6rem; }
+    .cluster .large { flex: none; width: 100%; order: -1; }
+    .cluster .small { flex: none; width: 60%; }
+    .cluster.right .small { align-self: flex-end; }
+    .stack { flex: none; display: flex; gap: var(--gap); }
+    .stack .work { flex: var(--ratio) 1 0; }
+    .stack .work + .work { margin-top: 0; }
+    .cluster:has(+ .next), .cluster.right:has(+ .next) { margin-bottom: 2.5rem; }
+    .cluster.single { margin-bottom: 0; }
+    .paintings { margin-bottom: 6rem; }
+    .row { flex-wrap: wrap; }
+    .row, .row + .row { width: 100%; }
+    .row .work:first-child { flex: 1 0 100%; }
+  }
+
+  @media (max-width: 600px) {
+    .viewer img { inset: 4rem 1rem; width: calc(100% - 2rem); height: calc(100% - 8rem); }
+    .viewer .prev, .viewer .next { top: auto; bottom: 0.5rem; }
+    .viewer .close { right: 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-name" href="index.html">Amber Hanson</a>
+  <div class="nav-links">
+    <a href="static.html" class="active">static</a>
+    <a href="dynamic.html">dynamic</a>
+    <a href="information.html">information</a>
+  </div>
+</nav>
+
+<main>
+  <!-- Red and orange panels -->
+  <section class="cluster">
+    <button class="work large" type="button" style="--ratio: 1.6431"><img src="Static-matched/MindBlock%202.png" width="1280" height="779" alt="Wide panel of red, orange and dark blue rounded forms, seen from the front"></button>
+    <div class="stack">
+      <button class="work" type="button" style="--ratio: 1.5440"><img src="Static-matched/Mindblock%202.2.png" width="1280" height="829" alt="Red and orange panel beside a second panel in orange and black"></button>
+      <button class="work" type="button" style="--ratio: 1.6347"><img src="Static-matched/Mindblock%202.3.png" width="1280" height="783" alt="Red, orange and dark blue panel seen from an angle"></button>
+    </div>
+  </section>
+
+  <!-- Blue panels -->
+  <section class="cluster right">
+    <button class="work small" type="button" style="--ratio: 1.5534"><img src="Static-matched/mindblock%201.png" width="1280" height="824" alt="Large blue and white panel beside a smaller blue and white panel"></button>
+    <button class="work large" type="button" style="--ratio: 1.6000"><img src="Static-matched/mindblock%201.2.png" width="1280" height="800" alt="Large blue and white panel seen from the front"></button>
+  </section>
+
+  <!-- Smaller paintings, all at one height -->
+  <section class="paintings">
+    <div class="row">
+      <button class="work" type="button" style="--ratio: 1.1108"><img src="Static-matched/893DDB42-164A-431A-A4D8-EFC5BDE7372F.png" width="1243" height="1119" alt="Red, black and dark blue marks across a pale canvas"></button>
+      <button class="work" type="button" style="--ratio: 0.7299"><img src="Static-matched/red%20rain.png" width="819" height="1122" alt="Black and grey canvas with falling red marks"></button>
+      <button class="work" type="button" style="--ratio: 1.2607"><img src="Static-matched/D1C59AFA-85FA-4D55-9008-52E4E60C01D3.png" width="1064" height="844" alt="Black printed field with orange and blue marks across a pale cloth ground"></button>
+    </div>
+    <div class="row">
+      <button class="work" type="button" style="--ratio: 0.9336"><img src="Static-matched/steps.png" width="1110" height="1189" alt="Densely layered canvas in blue, red, black, white and green"></button>
+      <button class="work" type="button" style="--ratio: 0.9490"><img src="Static-matched/grey%20stencil.png" width="1004" height="1058" alt="Dark grey, black and deep red canvas with white and green shapes"></button>
+      <button class="work" type="button" style="--ratio: 1.1859"><img src="Static-matched/flatconreteblue.png" width="1059" height="893" alt="Two tall panels in black, white and bright blue"></button>
+    </div>
+  </section>
+
+  <!-- Panels shown within projections -->
+  <section class="cluster">
+    <button class="work large" type="button" style="--pair: 1.80; --ratio: 1.3684"><img src="Static/IMG_4242.jpg" width="1170" height="855" alt="Four small panels hung across a black and white projection of a hillside and sea"></button>
+    <div class="stack">
+      <button class="work" type="button" style="--ratio: 1.3732"><img src="Static/IMG_4243.jpg" width="1170" height="852" alt="Two panels on adjoining walls beneath projected trees and rocks"></button>
+      <button class="work" type="button" style="--ratio: 1.6985"><img src="Static/IMG_4246.jpg" width="569" height="335" alt="Two dark panels over a projected shoreline"></button>
+    </div>
+  </section>
+  <section class="cluster right next">
+    <button class="work small" type="button" style="--ratio: 1.5789"><img src="Static/IMG_4244.jpg" width="1170" height="741" alt="Landscape panel with sweeping black marks and red blocks, over a projected hillside"></button>
+    <button class="work large" type="button" style="--ratio: 1.4251"><img src="Static/IMG_4245.jpg" width="1170" height="821" alt="Four panels in black, cream and red in a row, over a projected coastline"></button>
+  </section>
+
+  <!-- Installations -->
+  <section class="cluster">
+    <button class="work large" type="button" style="--ratio: 1.5238"><img src="Static-matched/cone1.png" width="1280" height="840" alt="Rows of lit traffic cones facing a projected city skyline"></button>
+    <button class="work small" type="button" style="--ratio: 1.5706"><img src="Static-matched/cone%202.png" width="1280" height="815" alt="Traffic cones in a darker room facing a projected city skyline"></button>
+  </section>
+  <section class="cluster single next">
+    <button class="work large" type="button" style="--ratio: 1.4318"><img src="Static-matched/flatprojection.png" width="1280" height="894" alt="Room with projections of pale buildings at different sizes across two walls"></button>
+  </section>
+</main>
+
+<dialog class="viewer" aria-label="Artwork">
+  <img alt="">
+  <button class="close" type="button">close</button>
+  <button class="prev" type="button" aria-label="Previous">←</button>
+  <button class="next" type="button" aria-label="Next">→</button>
+</dialog>
+
+<script>
+  // Click any artwork to see it on its own. Arrow keys move, Esc closes.
+  const works = [...document.querySelectorAll('.work img')];
+  const viewer = document.querySelector('.viewer');
+  const big = viewer.querySelector('img');
+  let now = 0;
+
+  function show(i) {
+    now = (i + works.length) % works.length;
+    big.src = works[now].src;
+    big.alt = works[now].alt;
+    if (!viewer.open) viewer.showModal();
+  }
+
+  works.forEach((img, i) => img.parentElement.addEventListener('click', () => show(i)));
+  viewer.querySelector('.prev').addEventListener('click', () => show(now - 1));
+  viewer.querySelector('.next').addEventListener('click', () => show(now + 1));
+  viewer.querySelector('.close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+  viewer.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') show(now - 1);
+    if (e.key === 'ArrowRight') show(now + 1);
+  });
+</script>
+</body>
+</html>

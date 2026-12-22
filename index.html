@@ -19,11 +19,10 @@
 
   html, body {
     width: 100%;
-    height: 100%;
+    min-height: 100%;
     background: var(--white);
     color: var(--black);
     font-family: 'Lora', serif;
-    overflow: hidden;
   }
 
   nav {
@@ -65,67 +64,28 @@
   .nav-links a:hover { opacity: 1; }
   .nav-links a.active { opacity: 1; color: var(--blue); }
 
-  .strip-wrap {
+  /* Fills the whole window, always showing the whole video */
+  .landing-video {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    display: flex;
-    align-items: center;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scrollbar-width: none;
-    cursor: grab;
-    padding: 0 2rem;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
   }
 
-  .strip-wrap::-webkit-scrollbar { display: none; }
-  .strip-wrap.dragging { cursor: grabbing; }
+  /* Visitors who have asked their device for less movement see a still instead */
+  .landing-still { display: none; }
 
-  .strip-inner {
-    display: flex;
-    gap: 1.25rem;
-    align-items: center;
-    padding: 4rem 0 3rem;
-    flex-shrink: 0;
+  @media (prefers-reduced-motion: reduce) {
+    video.landing-video { display: none; }
+    .landing-still { display: block; }
   }
 
-  .strip-inner img {
-    height: 62vh;
-    width: auto;
-    display: block;
-    flex-shrink: 0;
-    user-select: none;
-    -webkit-user-drag: none;
-    pointer-events: none;
+  @media (max-width: 600px) {
+    nav { padding: 1.25rem 1rem; }
+    .nav-name, .nav-links { font-size: 0.65rem; }
+    .nav-links { gap: 0.9rem; }
   }
-
-  .counter {
-    position: fixed;
-    bottom: 1.75rem;
-    right: 2rem;
-    z-index: 100;
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    color: var(--black);
-    opacity: 0.4;
-  }
-
-  .scroll-hint {
-    position: fixed;
-    bottom: 1.75rem;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    color: var(--black);
-    opacity: 0.3;
-    transition: opacity 1.2s ease;
-    z-index: 100;
-  }
-
-  .scroll-hint.hidden { opacity: 0; }
 </style>
 </head>
 <body>
@@ -133,94 +93,23 @@
 <nav>
   <a class="nav-name" href="index.html">Amber Hanson</a>
   <div class="nav-links">
-    <a href="index.html" class="active">static</a>
+    <a href="static.html">static</a>
     <a href="dynamic.html">dynamic</a>
     <a href="information.html">information</a>
   </div>
 </nav>
 
-<div class="strip-wrap" id="strip">
-  <div class="strip-inner" id="stripInner"></div>
-</div>
+<main>
+  <!-- Landing video: the tall version plays on upright screens, the wide one everywhere else -->
+  <video class="landing-video" autoplay muted loop playsinline aria-hidden="true">
+    <source media="(orientation: portrait)" src="landing-phone.m4v" type="video/mp4">
+    <source src="landing.m4v" type="video/mp4">
+  </video>
+  <picture>
+    <source media="(orientation: portrait)" srcset="landing-phone-still.png">
+    <img class="landing-video landing-still" src="landing-still.png" alt="" loading="lazy">
+  </picture>
+</main>
 
-<div class="counter" id="counter">01 / 13</div>
-<div class="scroll-hint" id="hint">← scroll →</div>
-
-<script>
-  const images = [
-    'Static/893DDB42-164A-431A-A4D8-EFC5BDE7372F.jpg',
-    'Static/MindBlock 2.png',
-    'Static/Mindblock 2.2.png',
-    'Static/Mindblock 2.3.png',
-    'Static/cone 2.png',
-    'Static/cone1.png',
-    'Static/flatconreteblue.png',
-    'Static/flatprojection.png',
-    'Static/grey stencil.jpg',
-    'Static/mindblock 1.2.png',
-    'Static/mindblock 1.png',
-    'Static/red rain.png',
-    'Static/steps.png',
-  ];
-
-  const strip = document.getElementById('strip');
-  const inner = document.getElementById('stripInner');
-  const counter = document.getElementById('counter');
-  const hint = document.getElementById('hint');
-
-  images.forEach((src, i) => {
-    const img = document.createElement('img');
-    img.src = src;
-    img.alt = '';
-    img.loading = i < 4 ? 'eager' : 'lazy';
-    inner.appendChild(img);
-  });
-
-  function updateCounter() {
-    const sw = strip.scrollWidth - strip.clientWidth;
-    const pct = sw > 0 ? strip.scrollLeft / sw : 0;
-    const idx = Math.min(Math.round(pct * (images.length - 1)) + 1, images.length);
-    counter.textContent = String(idx).padStart(2, '0') + ' / ' + images.length;
-  }
-
-  strip.addEventListener('scroll', updateCounter, { passive: true });
-
-  // Fade hint after first scroll or 3s
-  let hintGone = false;
-  function hideHint() {
-    if (hintGone) return;
-    hintGone = true;
-    hint.classList.add('hidden');
-  }
-  strip.addEventListener('scroll', hideHint, { once: true });
-  setTimeout(hideHint, 3000);
-
-  // Click-drag to scroll
-  let dragging = false;
-  let startX, startScroll;
-
-  strip.addEventListener('mousedown', e => {
-    dragging = true;
-    strip.classList.add('dragging');
-    startX = e.clientX;
-    startScroll = strip.scrollLeft;
-  });
-
-  document.addEventListener('mousemove', e => {
-    if (!dragging) return;
-    strip.scrollLeft = startScroll - (e.clientX - startX);
-  });
-
-  document.addEventListener('mouseup', () => {
-    dragging = false;
-    strip.classList.remove('dragging');
-  });
-
-  // Arrow key navigation
-  document.addEventListener('keydown', e => {
-    if (e.code === 'ArrowRight') strip.scrollBy({ left: 300, behavior: 'smooth' });
-    if (e.code === 'ArrowLeft')  strip.scrollBy({ left: -300, behavior: 'smooth' });
-  });
-</script>
 </body>
 </html>
