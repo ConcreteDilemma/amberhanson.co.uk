@@ -71,25 +71,18 @@
     padding: 6rem 2rem 5rem;
   }
 
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: rgba(10,10,10,0.1);
-    border: 1px solid rgba(10,10,10,0.1);
-  }
-
-  @media (max-width: 600px) {
-    .grid { grid-template-columns: 1fr; }
+  .stripes {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
   }
 
   .project-card {
     display: block;
     text-decoration: none;
-    background: var(--white);
-    position: relative;
-    overflow: hidden;
   }
+
+  .project-card:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 
   .project-card:hover .thumb img {
     opacity: 0.85;
@@ -101,7 +94,7 @@
 
   .thumb {
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 6 / 1;
     overflow: hidden;
     background: #1a1a1a;
   }
@@ -110,13 +103,18 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    /* --crop picks which part of the image the stripe shows: 0% top, 100% bottom */
+    object-position: 50% var(--crop, 50%);
     display: block;
     transition: opacity 0.3s;
   }
 
   .project-meta {
-    padding: 1.25rem 1.5rem 1.5rem;
-    border-top: 1px solid rgba(10,10,10,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.5rem;
+    padding-top: 0.7rem;
   }
 
   .project-title {
@@ -126,7 +124,6 @@
     text-transform: uppercase;
     color: var(--black);
     transition: color 0.2s;
-    margin-bottom: 0.35rem;
   }
 
   .project-tags {
@@ -134,6 +131,20 @@
     letter-spacing: 0.08em;
     color: rgba(10,10,10,0.4);
     text-transform: uppercase;
+    text-align: right;
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 1.25rem 1rem; }
+    .nav-name, .nav-links { font-size: 0.65rem; }
+    .nav-links { gap: 0.9rem; }
+
+    main { padding: 5rem 1rem 4rem; }
+    .stripes { gap: 1.75rem; }
+    .thumb { aspect-ratio: 7 / 2; }
+    .project-meta { display: block; padding-top: 0.6rem; }
+    .project-title { margin-bottom: 0.25rem; }
+    .project-tags { text-align: left; }
   }
 
 </style>
@@ -150,11 +161,11 @@
 </nav>
 
 <main>
-  <div class="grid">
+  <div class="stripes">
 
     <a class="project-card" href="panoptic-pollution.html">
       <div class="thumb">
-        <img src="Dynamic/Thumbnails/Panotpic Pollution Thumbnail.jpg" alt="Panoptic Pollution">
+        <img src="Dynamic/Thumbnails/Panotpic Pollution Thumbnail.jpg" alt="Panoptic Pollution" style="--crop: 34%">
       </div>
       <div class="project-meta">
         <p class="project-title">Panoptic Pollution</p>
@@ -164,7 +175,7 @@
 
     <a class="project-card" href="mellow.html">
       <div class="thumb">
-        <img src="Dynamic/Thumbnails/Mellow Thumbnail.png" alt="Mellow">
+        <img src="Dynamic/Thumbnails/Mellow Thumbnail.png" alt="Mellow" style="--crop: 18%">
       </div>
       <div class="project-meta">
         <p class="project-title">Mellow</p>
@@ -174,7 +185,7 @@
 
     <a class="project-card" href="yolk.html">
       <div class="thumb">
-        <img src="Dynamic/Thumbnails/Yolk Thumbnail.jpg" alt="Yolk">
+        <img src="Dynamic/Thumbnails/Yolk Stripe.jpg" alt="Yolk" style="--crop: 29%">
       </div>
       <div class="project-meta">
         <p class="project-title">Yolk</p>
@@ -184,7 +195,7 @@
 
     <a class="project-card" href="presence-persistence.html">
       <div class="thumb">
-        <img src="Dynamic/Thumbnails/Presence Persistence Thumbnail.jpg" alt="Presence Persistence">
+        <img src="Dynamic/Thumbnails/Presence Persistence Thumbnail.jpg" alt="Presence Persistence" style="--crop: 44%">
       </div>
       <div class="project-meta">
         <p class="project-title">Presence / Persistence</p>
@@ -194,7 +205,7 @@
 
     <a class="project-card" href="grey-tolerance.html">
       <div class="thumb">
-        <img src="Dynamic/Thumbnails/Grey Tolerance Thumbnail.jpg" alt="Grey Tolerance">
+        <img src="Dynamic/Thumbnails/Grey Tolerance Thumbnail.jpg" alt="Grey Tolerance" style="--crop: 63%">
       </div>
       <div class="project-meta">
         <p class="project-title">Grey Tolerance</p>
@@ -204,7 +215,7 @@
 
     <a class="project-card" href="atlas-interference.html">
       <div class="thumb">
-        <img src="Dynamic/Thumbnails/Atlas Interference Thumbnail.png" alt="Atlas Interference">
+        <img src="Dynamic/Thumbnails/Atlas Interference Thumbnail.png" alt="Atlas Interference" style="--crop: 40%">
       </div>
       <div class="project-meta">
         <p class="project-title">Atlas Interference</p>
@@ -214,7 +225,7 @@
 
     <a class="project-card" href="chemical-cloud-paintings.html">
       <div class="thumb">
-        <img src="Dynamic/Thumbnails/Chemical Cloud Paintings Thumbnail.jpg" alt="Chemical Cloud Paintings">
+        <img src="Dynamic/Thumbnails/Chemical Cloud Paintings Thumbnail.jpg" alt="Chemical Cloud Paintings" style="--crop: 12%">
       </div>
       <div class="project-meta">
         <p class="project-title">Chemical Cloud Paintings</p>
